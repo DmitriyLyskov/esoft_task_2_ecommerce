@@ -1,0 +1,39 @@
+.home-container {
+  display: flex;
+  flex-direction: column;
+  flex:1;
+  min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
+
+}
+
+.main-layout {
+    display: flex;
+    gap: 2rem;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+}
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 768px) {
+  .main-layout {
+    padding: 1rem;
+    gap: 1rem;
+  }
+}
+
+.sort {
+  padding-right: 0.5rem;
+  margin-left: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 4px;
+  
+}

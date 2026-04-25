@@ -1,0 +1,61 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background: white;
+    border-bottom: 1px solid #ddd;
+    position: sticky;
+    top: 0;
+    z-index:100;
+}
+.logo {
+    font-size: 2rem;
+    font-weight: bold;
+    text-decoration: none;
+    color: #333;
+}
+.nav {
+    gap: 0.5rem;
+    display: flex;
+    margin-right:auto;
+}
+.nav button {
+    background:none;
+    border: none;
+    font-size: 1rem;
+    padding-left: 2rem;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s;
+  }
+.nav button:hover {
+  color: rgb(23, 168, 110);
+}
+.nav button.active {
+    color: #333;
+  font-weight: bold;
+}
+.nav button.active:hover {
+  color: rgb(23, 168, 110);
+}
+.icons {
+    display: flex;
+    gap: 1rem;
+}
+.basket-user {
+    background: none;
+    border: none;
+    cursor: pointer;
+    width: 40px;   
+    height: 40px;       
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;   
+    transition: background-color 0.2s;
+    font-size: 24px;      
+}
+.basket-user:hover {
+    background-color:rgb(23, 168, 110);
+}
