@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Header from "./components/Header"
 import Footer from "./components/Footer"
+import Content from "./components/Content"
 export function Container() {
     const [pageType,SetPageType] = useState('tv')
     const [cart, SetCart] = useState({})
@@ -10,6 +11,12 @@ export function Container() {
             pageType={pageType}
             SetPageType={SetPageType}
             cart={cart}/>
+            <Content
+                pageType={pageType}
+                SetPageType={SetPageType}
+                cart={cart}
+                SetCart={SetCart}
+                />
         <Footer />
         </div>
     )
