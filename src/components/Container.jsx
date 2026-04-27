@@ -1,21 +1,21 @@
 import { useState } from "react";
-import Header from "./components/Header"
-import Footer from "./components/Footer"
-import Content from "./components/Content"
+import Header from "../components/Header"
+import Footer from "../components/Footer"
+import {Content} from "../components/Content"
 export function Container() {
-    const [pageType,SetPageType] = useState('tv')
-    const [cart, SetCart] = useState({})
+    const [pageType,setPageType] = useState('tv')
+    const [cart, setCart] = useState({})
     return (
-        <div classname="container">
+        <div className="container">
             <Header
             pageType={pageType}
-            SetPageType={SetPageType}
+            setPageType={setPageType}
             cart={cart}/>
             <Content
                 pageType={pageType}
-                SetPageType={SetPageType}
+                setPageType={setPageType}
                 cart={cart}
-                SetCart={SetCart}
+                setCart={setCart}
                 />
         <Footer />
         </div>

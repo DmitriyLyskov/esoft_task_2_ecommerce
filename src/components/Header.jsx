@@ -1,16 +1,17 @@
 import './Header.css'
 import Basket from '../assets/basket.svg'
 import user from '../assets/user.svg'
-function Header() {
+function Header({ pageType, setPageType, cart}) {
+    const cartCount = Object.values(cart).reduce((sum, count) => sum +count, 0)
   return (
     <header className="header">
-        <a href="/tv" className="logo">
+        <a href="tv" className="logo" onClick={() => setPageType('tv')}>
         TechStore
         </a>
     <nav className="nav">
-        <button className="active">TV</button>
-        <button>Phone</button>
-        <button>Laptop</button>
+        <button className={pageType === 'tv' ? 'active' : ""} onClick={() => setPageType('tv')}>TV</button>
+        <button className={pageType === 'phone' ? 'active' : ""} onClick={() => setPageType('phone')}>Phone</button>
+        <button className={pageType === 'laptop' ? 'active' : ""} onClick={() => setPageType('laptop')}>Laptop</button>
     </nav>
     <div className="icons">
         <button className="basket-user">
