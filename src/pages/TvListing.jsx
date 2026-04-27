@@ -3,7 +3,7 @@ import Footer from '../components/Footer'
 import Sidebar from '../components/Sidebar'
 import products from '../data/products'
 import ProductCard from '../components/ProductCard'
-import "./Home.css"
+import "./TvListing.css"
 function Home() {
   const tvs = products.filter(p => p.category === 'tv')
   return (
