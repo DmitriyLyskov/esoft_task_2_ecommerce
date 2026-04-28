@@ -1,5 +1,5 @@
 import products from "../data/products";
-import "/.Cart.css"
+import "./Cart.css"
 
 function Cart({ cart, setCart, pageType, setPageType}) {
     const cartItems = Object.entries(cart)
@@ -98,5 +98,5 @@ if (cartItems.length === 0) {
       </div>
     </div>
   )
-
 }
+export default Cart
