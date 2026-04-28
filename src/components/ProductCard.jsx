@@ -2,11 +2,34 @@ import { useState } from 'react'
 import './ProductCard.css'
 import emptyheart from '../assets/heart-empty.svg'
 import heart from '../assets/heart.svg'
-function ProductCard( { product }) {
+function ProductCard( { product, cart, setCart }) {
     const [currentImage, setCurrentImage] = useState(0)
     const [isLiked, setIsLiked] = useState(false)
-    const [cartCount, setCartCount] = useState(0)
+    const cartCount = cart[product.id] || 0
     const ManyImages = product.images.length > 1
+    const addToCart = () => {
+      setCart(prev => ({
+        ...prev,
+        [product.id] : (prev[product.id] || 0) + 1
+      }))
+    }
+    const upQuantity = () => {
+      setCart(prev => ({
+      ...prev,
+      [product.id] : (prev[product.id] || 0) + 1
+      }))
+    }
+    const downQuantity = () => {
+    setCart(prev => {
+      const newCount = (prev[product.id] || 0) - 1
+      if (newCount <= 0) {
+        const { [product.id]: _, ...rest } = prev
+        return rest
+      }
+      return { ...prev, [product.id]: newCount }
+    })
+  }
+
     const nextImage = () => {
     setCurrentImage((prev) => (prev + 1) % product.images.length)
     }
@@ -44,11 +67,11 @@ function ProductCard( { product }) {
         </button>
         
         <div className="cart-controls">
-          {cartCount === 0 ? (<button className="adding" onClick={() => setCartCount(1)}>Add to Cart</button>) :
+          {cartCount === 0 ? (<button className="adding" onClick={addToCart}>Add to Cart</button>) :
           (<div className="counter">
-              <button onClick={() => setCartCount(cartCount - 1)}>−</button>
+              <button onClick={downQuantity}>−</button>
               <span>{cartCount} in cart</span>
-              <button onClick={() => setCartCount(cartCount + 1)}>+</button>
+              <button onClick={upQuantity}>+</button>
             </div>
           )}
         </div>

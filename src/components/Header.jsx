@@ -14,8 +14,9 @@ function Header({ pageType, setPageType, cart}) {
         <button className={pageType === 'laptop' ? 'active' : ""} onClick={() => setPageType('laptop')}>Laptop</button>
     </nav>
     <div className="icons">
-        <button className="basket-user">
+        <button className="basket-user" onClick={() => setPageType('cart')}>
             <img src={Basket} alt="basket" width="24" height="24"/>
+            {cartCount > 0 && <span className='badge'>{cartCount}</span>}
         </button>
         <button className="basket-user">
             <img src={user} alt="user" width="24" height="24"/>
