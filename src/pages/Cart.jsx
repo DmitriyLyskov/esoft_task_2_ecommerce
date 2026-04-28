@@ -36,15 +36,18 @@ function Cart({ cart, setCart, pageType, setPageType}) {
   }
 if (cartItems.length === 0) {
     return (
+      <div className="cart-empty-container">
       <div className="cart-empty">
         <h2>Your cart is empty</h2>
         <button className="continue-shopping" onClick={() => setPageType('tv')}>
           Continue Shopping
         </button>
       </div>
+      </div>
     )
   }
   return (
+    <div className="cart-page-container">
     <div className="cart-page">
       <div className="cart-items">
         <h2>Shopping Cart</h2>
@@ -66,7 +69,7 @@ if (cartItems.length === 0) {
                 ${(item.price * item.quantity).toLocaleString()}
               </div>
               <button className="cart-item-remove" onClick={() => removeItem(item.id)}>
-                🗑️
+                <img className="remove" src="cross.svg"/>
               </button>
             </div>
           ))}
@@ -97,6 +100,7 @@ if (cartItems.length === 0) {
         </button>
       </div>
     </div>
+  </div>
   )
 }
 export default Cart

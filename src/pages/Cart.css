@@ -4,6 +4,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
+  flex: 1;
 }
 
 .cart-items {
@@ -116,8 +117,14 @@
 .cart-empty {
   text-align: center;
   padding: 4rem;
-}
 
+}
+.cart-empty-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 70vh;
+}
 .continue-shopping {
   margin-top: 1rem;
   padding: 0.75rem 1.5rem;
@@ -126,4 +133,14 @@
   border: none;
   border-radius: 4px;
   cursor: pointer;
+}
+.cart-page-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 70vh;
+}
+.remove {
+  height: 1rem;
+
 }

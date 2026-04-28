@@ -28,12 +28,21 @@ export function TvListing({ cart, setCart, pageType, setPageType }) {
         filtered.sort((a, b) => b.price - a.price)}
       setFiltProducts(filtered)
   }
-
+    const handleSortChange = (newSortBy) => {
+    setSortBy(newSortBy)
+    const sorted = [...filtProducts]
+      if (newSortBy === "low-to-high") {
+        sorted.sort((a, b) => a.price - b.price)
+      } else {
+        sorted.sort((a, b) => b.price - a.price)
+      }
+      setFiltProducts(sorted)
+    }
   return (
     <div className='home-container'>
       <div className="main-layout">
         <Sidebar products={tvs} 
-        selectedBrand = {setSelectedBrand}
+        selectedBrand = {selectedBrand}
         setSelectedBrand = {setSelectedBrand}
         minPrice = {minPrice}
         maxPrice = {maxPrice}
@@ -44,7 +53,7 @@ export function TvListing({ cart, setCart, pageType, setPageType }) {
       <main>
         <div className="toolbar">
             <span className="product-count">{filtProducts.length} products</span>
-            <select className="sort" value = {sortBy} onChange={(e) => setSortBy(e.target.value)}>
+            <select className="sort" value = {sortBy} onChange={(e) => handleSortChange(e.target.value)}>
               <option value ="high-to-low">Price: High to Low</option>
               <option value ="low-to-high">Price: Low to High</option>
             </select>
